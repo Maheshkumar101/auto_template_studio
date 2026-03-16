@@ -145,7 +145,7 @@ export default function SchedulePostModal({ caption, imagePath, onClose, onPubli
         </div>
 
         {/* Scrollable Body */}
-        <div style={{ padding: "0 26px", overflowY: "auto", flex: 1 }}>
+        <div style={{ padding: "0 26px", overflowY: "auto", flex: 1, maxHeight: "calc(90vh - 190px)" }}>
           {/* Platform toggles */}
           <div style={{ marginBottom: 16 }}>
             <label style={{
