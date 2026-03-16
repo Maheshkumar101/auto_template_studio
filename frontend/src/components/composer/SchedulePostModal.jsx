@@ -26,6 +26,12 @@ export default function SchedulePostModal({ caption, imagePath, onClose, onPubli
     .filter(([, v]) => v)
     .map(([k]) => k);
 
+  // Platform URLs to open immediately on publish
+  const PLATFORM_URLS = {
+    instagram: "https://www.instagram.com/accounts/login/",
+    linkedin: "https://www.linkedin.com/login",
+  };
+
   const handlePublish = async () => {
     if (selectedPlatforms.length === 0) {
       setStatus("error");
@@ -37,6 +43,13 @@ export default function SchedulePostModal({ caption, imagePath, onClose, onPubli
       setMessage("Pick a date & time");
       return;
     }
+
+    // ── Immediately open each selected platform in a new tab ──
+    selectedPlatforms.forEach(platform => {
+      if (PLATFORM_URLS[platform]) {
+        window.open(PLATFORM_URLS[platform], "_blank");
+      }
+    });
 
     setStatus("loading");
     setMessage("");
@@ -64,7 +77,7 @@ export default function SchedulePostModal({ caption, imagePath, onClose, onPubli
       setStatus("success");
       setMessage(
         tab === "now"
-          ? "✓ Queued — posting in ~1 minute via browser automation"
+          ? "✓ Queued — Platforms opened in new tabs. Background automation also running!"
           : `✓ Scheduled for ${new Date(data.scheduledAt).toLocaleString()}`
       );
       if (onPublished) onPublished(data);
