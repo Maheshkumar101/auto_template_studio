@@ -285,6 +285,36 @@ export default function SchedulePostModal({ caption, imagePath, onClose, onPubli
               tab === "now" ? "🚀 Publish Now" : "📅 Schedule Post"
             )}
           </button>
+
+          {/* Links to directly open platforms after posting */}
+          {status === "success" && selectedPlatforms.length > 0 && (
+            <div style={{ display: "flex", gap: 8, marginTop: 16, animation: "fadeSlide 0.3s ease" }}>
+              {selectedPlatforms.includes("instagram") && (
+                <button
+                  onClick={() => window.open("https://www.instagram.com/", "_blank")}
+                  style={{
+                    flex: 1, padding: "10px", borderRadius: 9,
+                    background: "rgba(225,48,108,0.15)", border: "1px solid rgba(225,48,108,0.3)",
+                    color: "#ff8fa3", fontSize: 13, fontWeight: 600, cursor: "pointer",
+                    transition: "all 0.2s"
+                  }}>
+                  📸 Open Instagram
+                </button>
+              )}
+              {selectedPlatforms.includes("linkedin") && (
+                <button
+                  onClick={() => window.open("https://www.linkedin.com/feed/", "_blank")}
+                  style={{
+                    flex: 1, padding: "10px", borderRadius: 9,
+                    background: "rgba(10,102,194,0.15)", border: "1px solid rgba(10,102,194,0.3)",
+                    color: "#60a5fa", fontSize: 13, fontWeight: 600, cursor: "pointer",
+                    transition: "all 0.2s"
+                  }}>
+                  💼 Open LinkedIn
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </>
