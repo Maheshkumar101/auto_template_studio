@@ -1,0 +1,30 @@
+{
+  "name": "smps-social-app",
+  "version": "1.0.0",
+  "description": "Brand-Controlled Instagram Publishing Engine with OpenClaw approval workflow",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "db:migrate": "npx prisma migrate dev",
+    "db:generate": "npx prisma generate",
+    "db:seed": "node prisma/seed.js",
+    "db:studio": "npx prisma studio"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "@prisma/client": "^5.11.0",
+    "axios": "^1.6.8",
+    "dotenv": "^16.4.5",
+    "express": "^4.18.3",
+    "multer": "^2.0.0",
+    "openai": "^4.29.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0",
+    "prisma": "^5.11.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

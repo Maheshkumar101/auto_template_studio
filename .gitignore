@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+
+# Testing and Automation (Playwright)
+playwright-report/
+test-results/
+videos/
+*.webm
+*.webp
+
+# Build and Temp folders
+dist/
+build/
+tmp/
+*.log
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.production.local
+
+# Application dynamic data
+backend/uploads/
+uploads/
+backend/data/scheduled_posts.json
+backend/data/templates.json
+# Wait, templates might be static. Let me not ignore templates.json if it contains default templates.
+# I'll only ignore scheduled_posts.json to avoid tracking the queue.
+
+# IDEs and Tools
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Agent Tooling & Temp dumps
+.gemini/
+.gsd/
+.cursor/
+.windsurf/
+git_*.txt

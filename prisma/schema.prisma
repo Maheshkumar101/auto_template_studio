@@ -1,0 +1,99 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Organization — one row per brand/tenant
+// ---------------------------------------------------------------------------
+model Organization {
+  id                 String   @id @default(uuid())
+  name               String
+  brand_tone         String   // e.g. "playful", "professional", "bold"
+  keywords           String[] // mandatory brand keywords to include in caption
+  core_hashtags      String[] // must appear verbatim in every caption
+  banned_words       String[] // words that must NEVER appear in caption
+  cta_style          String   // e.g. "Shop now →", "Learn more", "DM us"
+  target_audience    String   // e.g. "Gen Z fitness enthusiasts"
+  emoji_style        String   // "minimal" | "moderate" | "expressive"
+  max_caption_length Int      @default(2200)
+  created_at         DateTime @default(now())
+
+  posts            Post[]
+  instagram_tokens InstagramToken?
+
+  @@map("organizations")
+}
+
+// ---------------------------------------------------------------------------
+// Post — one per upload attempt; tracks the full lifecycle
+// ---------------------------------------------------------------------------
+model Post {
+  id           String     @id @default(uuid())
+  org_id       String
+  image_url    String     // publicly accessible URL of the uploaded image
+  caption      String?    // most recent validated caption
+  status       PostStatus @default(draft)
+  created_at   DateTime   @default(now())
+  published_at DateTime?
+
+  organization Organization @relation(fields: [org_id], references: [id])
+  approval     Approval?
+
+  @@map("posts")
+}
+
+enum PostStatus {
+  draft
+  pending_approval
+  approved
+  regenerating
+  rejected
+  published
+  failed
+}
+
+// ---------------------------------------------------------------------------
+// Approval — one-to-one with Post; records the OpenClaw decision
+// ---------------------------------------------------------------------------
+model Approval {
+  id          String           @id @default(uuid())
+  post_id     String           @unique
+  decision    ApprovalDecision @default(pending)
+  reviewed_at DateTime?
+  notes       String?
+
+  post Post @relation(fields: [post_id], references: [id])
+
+  @@map("approvals")
+}
+
+enum ApprovalDecision {
+  pending
+  approve
+  regenerate
+  reject
+}
+
+// ---------------------------------------------------------------------------
+// InstagramToken — one long-lived token per organization
+// ---------------------------------------------------------------------------
+model InstagramToken {
+  id           String   @id @default(uuid())
+  org_id       String   @unique
+  access_token String   // long-lived Page/User access token
+  ig_user_id   String   // Instagram Business User ID
+  expires_at   DateTime
+  updated_at   DateTime @updatedAt
+
+  organization Organization @relation(fields: [org_id], references: [id])
+
+  @@map("instagram_tokens")
+}
