@@ -98,6 +98,7 @@ export default function SchedulePostModal({ caption, imagePath, onClose, onPubli
         width: "min(460px, 92vw)",
         maxHeight: "90vh",
         display: "flex", flexDirection: "column",
+        overflow: "hidden",
         background: "rgba(8,14,35,0.96)",
         border: "1px solid rgba(0,200,255,0.18)",
         borderRadius: 18, 
@@ -145,7 +146,7 @@ export default function SchedulePostModal({ caption, imagePath, onClose, onPubli
         </div>
 
         {/* Scrollable Body */}
-        <div style={{ padding: "0 26px", overflowY: "auto", flex: 1, maxHeight: "calc(90vh - 190px)" }}>
+        <div style={{ padding: "0 26px", overflowY: "auto", flex: 1, minHeight: 0 }}>
           {/* Platform toggles */}
           <div style={{ marginBottom: 16 }}>
             <label style={{
