@@ -22,6 +22,8 @@ export default function TemplateBuilderModal({ onClose, onSave, editTemplate = n
   const [headlineFontSize, setHeadlineFontSize] = useState(editTemplate?.headlineFontSize ?? 72);
   const [bodyFontSize, setBodyFontSize] = useState(editTemplate?.bodyFontSize ?? 22);
   const [fontFamily, setFontFamily] = useState(editTemplate?.fontFamily || "Inter");
+  const [textColor, setTextColor] = useState(editTemplate?.textColor || "#FFFFFF");
+  const [highlightColor, setHighlightColor] = useState(editTemplate?.highlightColor || "");
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
 
@@ -72,6 +74,7 @@ export default function TemplateBuilderModal({ onClose, onSave, editTemplate = n
         // Keep single gradientColor for backward compat
         gradientColor: gradientColors[0],
         headlineFontSize, bodyFontSize, fontFamily,
+        textColor, highlightColor,
       }, editTemplate?.id);
     } finally {
       setSaving(false);
@@ -181,6 +184,45 @@ export default function TemplateBuilderModal({ onClose, onSave, editTemplate = n
                 </div>
               </div>
 
+              {/* ═══ Text Color & Highlight ═══ */}
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider block mb-1">Text Color</label>
+                  <div className="flex items-center gap-2 bg-gray-800/40 rounded-lg px-3 py-2 border border-gray-700/20">
+                    <input
+                      type="color"
+                      value={textColor}
+                      onChange={e => setTextColor(e.target.value)}
+                      className="w-8 h-7 rounded border-none cursor-pointer flex-shrink-0"
+                    />
+                    <span className="text-xs text-gray-400 font-mono flex-1">{textColor}</span>
+                  </div>
+                </div>
+                <div>
+                  <label className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider block mb-1">
+                    Highlight <span className="text-gray-600">(bg)</span>
+                  </label>
+                  <div className="flex items-center gap-2 bg-gray-800/40 rounded-lg px-3 py-2 border border-gray-700/20">
+                    <input
+                      type="color"
+                      value={highlightColor || "#000000"}
+                      onChange={e => setHighlightColor(e.target.value)}
+                      className="w-8 h-7 rounded border-none cursor-pointer flex-shrink-0"
+                    />
+                    <span className="text-xs text-gray-400 font-mono flex-1">{highlightColor || "none"}</span>
+                    {highlightColor && (
+                      <button
+                        onClick={() => setHighlightColor("")}
+                        className="w-6 h-6 flex items-center justify-center text-red-400/60 hover:text-red-400 hover:bg-red-500/10 rounded-md transition-all text-sm font-bold"
+                        title="Remove highlight"
+                      >
+                        ×
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+
               {/* ═══ Multi-Color Gradient Controls ═══ */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
@@ -272,6 +314,8 @@ export default function TemplateBuilderModal({ onClose, onSave, editTemplate = n
                 headlineFontSize={headlineFontSize}
                 bodyFontSize={bodyFontSize}
                 fontFamily={fontFamily}
+                textColor={textColor}
+                highlightColor={highlightColor}
               />
             </div>
           </div>

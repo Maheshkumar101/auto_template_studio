@@ -81,6 +81,8 @@ export default function TemplatePreview({
   headlineFontSize = 80,
   bodyFontSize = 22,
   fontFamily = "Inter",
+  textColor = "#FFFFFF",
+  highlightColor = "",
   editable = false,
   onHeadlineChange,
   onBodyChange,
@@ -263,7 +265,7 @@ export default function TemplatePreview({
               textAlign: "left",
             }}>
               <div style={{
-                color: "#ffffff",
+                color: textColor || "#ffffff",
                 fontSize: bodyFontSize,
                 lineHeight: 1.5,
                 fontWeight: 700,
@@ -276,6 +278,9 @@ export default function TemplatePreview({
                     fontWeight: 900,
                     lineHeight: 1,
                     verticalAlign: "baseline",
+                    background: highlightColor ? highlightColor : "none",
+                    padding: highlightColor ? "2px 8px" : 0,
+                    borderRadius: highlightColor ? 4 : 0,
                   }}>
                     {editable ? (
                       <span
@@ -294,10 +299,19 @@ export default function TemplatePreview({
                       contentEditable
                       suppressContentEditableWarning
                       onBlur={e => onBodyChange?.(e.target.innerText)}
-                      style={{ outline: "none", cursor: "text" }}
+                      style={{
+                        outline: "none", cursor: "text",
+                        background: highlightColor ? highlightColor : "none",
+                        padding: highlightColor ? "2px 6px" : 0,
+                        borderRadius: highlightColor ? 4 : 0,
+                      }}
                     >{parseBody(bodyText)}</span>
                   ) : (
-                    <span>{parseBody(bodyText)}</span>
+                    <span style={{
+                      background: highlightColor ? highlightColor : "none",
+                      padding: highlightColor ? "2px 6px" : 0,
+                      borderRadius: highlightColor ? 4 : 0,
+                    }}>{parseBody(bodyText)}</span>
                   )
                 )}
               </div>
@@ -342,6 +356,8 @@ export function compositeTemplateWithPhoto(templateImageUrl, photoUrl, options =
     fontFamily = "Inter",
     headlineFontSize = 80,
     bodyFontSize = 22,
+    textColor = "#FFFFFF",
+    highlightColor = "",
   } = options;
 
   // Resolve colors: prefer array, fallback to single
@@ -481,7 +497,7 @@ export function compositeTemplateWithPhoto(templateImageUrl, photoUrl, options =
 
         oCtx.save();
         oCtx.textBaseline = "bottom";
-        oCtx.fillStyle = "#ffffff";
+        oCtx.fillStyle = textColor || "#ffffff";
         oCtx.shadowColor = "rgba(0,0,0,0.5)";
         oCtx.shadowBlur = 8 * scale;
         oCtx.shadowOffsetY = 2 * scale;
@@ -549,6 +565,16 @@ export function compositeTemplateWithPhoto(templateImageUrl, photoUrl, options =
                 }
               } else {
                 oCtx.font = `700 ${bFS}px '${fontFamily}', 'Inter', sans-serif`;
+                // Draw highlight rectangle behind body text line
+                if (highlightColor) {
+                  const lineW = oCtx.measureText(lines[li]).width;
+                  oCtx.save();
+                  oCtx.shadowBlur = 0; oCtx.shadowOffsetY = 0;
+                  oCtx.fillStyle = highlightColor;
+                  oCtx.fillRect(textLeft - 4 * scale, cursorY - bFS, lineW + 8 * scale, bFS * 1.3);
+                  oCtx.restore();
+                  oCtx.fillStyle = textColor || "#ffffff";
+                }
                 oCtx.fillText(lines[li], textLeft, cursorY);
               }
               cursorY -= lineH;

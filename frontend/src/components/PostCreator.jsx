@@ -28,6 +28,8 @@ export default function PostCreator({ template, onClose, onQueue }) {
   const [gradientColors, setGradientColors] = useState(initGradientColors);
   const [gradientOpacity, setGradientOpacity] = useState(template?.gradientOpacity ?? 85);
   const [gradientHeight, setGradientHeight] = useState(template?.gradientHeight ?? 40);
+  const [textColor, setTextColor] = useState(template?.textColor || "#FFFFFF");
+  const [highlightColor, setHighlightColor] = useState(template?.highlightColor || "");
 
   function addGradientColor() {
     if (gradientColors.length >= 5) return;
@@ -97,6 +99,8 @@ export default function PostCreator({ template, onClose, onQueue }) {
           fontFamily,
           headlineFontSize,
           bodyFontSize,
+          textColor,
+          highlightColor,
         }
       );
       if (result) {
@@ -156,6 +160,8 @@ export default function PostCreator({ template, onClose, onQueue }) {
                 gradientHeight={gradientHeight}
                 headlineFontSize={headlineFontSize}
                 bodyFontSize={bodyFontSize} fontFamily={fontFamily}
+                textColor={textColor}
+                highlightColor={highlightColor}
                 previewRef={previewRef}
               />
             </div>
@@ -241,6 +247,31 @@ export default function PostCreator({ template, onClose, onQueue }) {
               <div>
                 <label className="text-[10px] text-gray-500 uppercase block mb-1">Body: {bodyFontSize}px</label>
                 <input type="range" min="14" max="40" value={bodyFontSize} onChange={e => setBodyFontSize(Number(e.target.value))} className="w-full accent-cyan-500" />
+              </div>
+            </div>
+
+            {/* Text Color & Highlight */}
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-[10px] text-gray-500 uppercase block mb-1">Text Color</label>
+                <div className="flex items-center gap-2 bg-gray-800/60 rounded-lg px-3 py-1.5 border border-gray-700/20">
+                  <input type="color" value={textColor} onChange={e => setTextColor(e.target.value)}
+                    className="w-7 h-6 rounded border-none cursor-pointer flex-shrink-0" />
+                  <span className="text-xs text-gray-400 font-mono">{textColor}</span>
+                </div>
+              </div>
+              <div>
+                <label className="text-[10px] text-gray-500 uppercase block mb-1">Highlight</label>
+                <div className="flex items-center gap-2 bg-gray-800/60 rounded-lg px-3 py-1.5 border border-gray-700/20">
+                  <input type="color" value={highlightColor || "#000000"} onChange={e => setHighlightColor(e.target.value)}
+                    className="w-7 h-6 rounded border-none cursor-pointer flex-shrink-0" />
+                  <span className="text-xs text-gray-400 font-mono">{highlightColor || "none"}</span>
+                  {highlightColor && (
+                    <button onClick={() => setHighlightColor("")}
+                      className="w-5 h-5 flex items-center justify-center text-red-400/60 hover:text-red-400 text-xs font-bold"
+                    >×</button>
+                  )}
+                </div>
               </div>
             </div>
           </div>
