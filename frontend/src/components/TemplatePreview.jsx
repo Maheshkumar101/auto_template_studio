@@ -82,7 +82,7 @@ export default function TemplatePreview({
   bodyFontSize = 22,
   fontFamily = "Inter",
   textColor = "#FFFFFF",
-  highlightColor = "",
+  wordHighlightColor = "#F5A623",
   editable = false,
   onHeadlineChange,
   onBodyChange,
@@ -107,7 +107,7 @@ export default function TemplatePreview({
       if (match[1] !== undefined)
         parts.push(<strong key={key++} style={{ fontWeight: 700, fontStyle: "italic" }}>{match[1]}</strong>);
       else if (match[2] !== undefined)
-        parts.push(<span key={key++} style={{ color: "#F5A623", fontWeight: 600, fontStyle: "italic" }}>{match[2]}</span>);
+        parts.push(<span key={key++} style={{ color: wordHighlightColor || "#F5A623", fontWeight: 600, fontStyle: "italic" }}>{match[2]}</span>);
       lastIdx = match.index + match[0].length;
     }
     if (lastIdx < text.length) parts.push(<span key={key++}>{text.slice(lastIdx)}</span>);
@@ -278,9 +278,6 @@ export default function TemplatePreview({
                     fontWeight: 900,
                     lineHeight: 1,
                     verticalAlign: "baseline",
-                    background: highlightColor ? highlightColor : "none",
-                    padding: highlightColor ? "2px 8px" : 0,
-                    borderRadius: highlightColor ? 4 : 0,
                   }}>
                     {editable ? (
                       <span
@@ -299,19 +296,10 @@ export default function TemplatePreview({
                       contentEditable
                       suppressContentEditableWarning
                       onBlur={e => onBodyChange?.(e.target.innerText)}
-                      style={{
-                        outline: "none", cursor: "text",
-                        background: highlightColor ? highlightColor : "none",
-                        padding: highlightColor ? "2px 6px" : 0,
-                        borderRadius: highlightColor ? 4 : 0,
-                      }}
+                      style={{ outline: "none", cursor: "text" }}
                     >{parseBody(bodyText)}</span>
                   ) : (
-                    <span style={{
-                      background: highlightColor ? highlightColor : "none",
-                      padding: highlightColor ? "2px 6px" : 0,
-                      borderRadius: highlightColor ? 4 : 0,
-                    }}>{parseBody(bodyText)}</span>
+                    <span>{parseBody(bodyText)}</span>
                   )
                 )}
               </div>
@@ -357,7 +345,7 @@ export function compositeTemplateWithPhoto(templateImageUrl, photoUrl, options =
     headlineFontSize = 80,
     bodyFontSize = 22,
     textColor = "#FFFFFF",
-    highlightColor = "",
+    wordHighlightColor = "#F5A623",
   } = options;
 
   // Resolve colors: prefer array, fallback to single
@@ -565,16 +553,6 @@ export function compositeTemplateWithPhoto(templateImageUrl, photoUrl, options =
                 }
               } else {
                 oCtx.font = `700 ${bFS}px '${fontFamily}', 'Inter', sans-serif`;
-                // Draw highlight rectangle behind body text line
-                if (highlightColor) {
-                  const lineW = oCtx.measureText(lines[li]).width;
-                  oCtx.save();
-                  oCtx.shadowBlur = 0; oCtx.shadowOffsetY = 0;
-                  oCtx.fillStyle = highlightColor;
-                  oCtx.fillRect(textLeft - 4 * scale, cursorY - bFS, lineW + 8 * scale, bFS * 1.3);
-                  oCtx.restore();
-                  oCtx.fillStyle = textColor || "#ffffff";
-                }
                 oCtx.fillText(lines[li], textLeft, cursorY);
               }
               cursorY -= lineH;

@@ -23,7 +23,7 @@ export default function TemplateBuilderModal({ onClose, onSave, editTemplate = n
   const [bodyFontSize, setBodyFontSize] = useState(editTemplate?.bodyFontSize ?? 22);
   const [fontFamily, setFontFamily] = useState(editTemplate?.fontFamily || "Inter");
   const [textColor, setTextColor] = useState(editTemplate?.textColor || "#FFFFFF");
-  const [highlightColor, setHighlightColor] = useState(editTemplate?.highlightColor || "");
+  const [wordHighlightColor, setWordHighlightColor] = useState(editTemplate?.wordHighlightColor || "#F5A623");
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
 
@@ -74,7 +74,7 @@ export default function TemplateBuilderModal({ onClose, onSave, editTemplate = n
         // Keep single gradientColor for backward compat
         gradientColor: gradientColors[0],
         headlineFontSize, bodyFontSize, fontFamily,
-        textColor, highlightColor,
+        textColor, wordHighlightColor,
       }, editTemplate?.id);
     } finally {
       setSaving(false);
@@ -163,13 +163,13 @@ export default function TemplateBuilderModal({ onClose, onSave, editTemplate = n
 
               <div>
                 <label className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider block mb-1">
-                  Body <span className="text-gray-600">([orange]word[/orange], **bold**)</span>
+                  Body <span className="text-gray-600">(wrap words with [orange]...[/orange] to highlight, **bold**)</span>
                 </label>
                 <textarea
                   value={body} onChange={e => setBody(e.target.value)} rows={2}
                   placeholder='e.g., days into the R&D internship at [orange]SMPS Tech Lab[/orange].'
                   className="w-full bg-gray-800/40 border border-gray-700/30 rounded-lg px-3 py-2 text-sm text-gray-300 focus:border-cyan-500/50 outline-none transition-all resize-vertical"
-                />
+/>
               </div>
 
               {/* Font sizes */}
@@ -184,7 +184,7 @@ export default function TemplateBuilderModal({ onClose, onSave, editTemplate = n
                 </div>
               </div>
 
-              {/* ═══ Text Color & Highlight ═══ */}
+              {/* ═══ Text Color & Word Highlight ═══ */}
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider block mb-1">Text Color</label>
@@ -200,25 +200,16 @@ export default function TemplateBuilderModal({ onClose, onSave, editTemplate = n
                 </div>
                 <div>
                   <label className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider block mb-1">
-                    Highlight <span className="text-gray-600">(bg)</span>
+                    Word Highlight <span className="text-gray-600">([orange])</span>
                   </label>
                   <div className="flex items-center gap-2 bg-gray-800/40 rounded-lg px-3 py-2 border border-gray-700/20">
                     <input
                       type="color"
-                      value={highlightColor || "#000000"}
-                      onChange={e => setHighlightColor(e.target.value)}
+                      value={wordHighlightColor}
+                      onChange={e => setWordHighlightColor(e.target.value)}
                       className="w-8 h-7 rounded border-none cursor-pointer flex-shrink-0"
                     />
-                    <span className="text-xs text-gray-400 font-mono flex-1">{highlightColor || "none"}</span>
-                    {highlightColor && (
-                      <button
-                        onClick={() => setHighlightColor("")}
-                        className="w-6 h-6 flex items-center justify-center text-red-400/60 hover:text-red-400 hover:bg-red-500/10 rounded-md transition-all text-sm font-bold"
-                        title="Remove highlight"
-                      >
-                        ×
-                      </button>
-                    )}
+                    <span className="text-xs text-gray-400 font-mono flex-1">{wordHighlightColor}</span>
                   </div>
                 </div>
               </div>
@@ -315,7 +306,7 @@ export default function TemplateBuilderModal({ onClose, onSave, editTemplate = n
                 bodyFontSize={bodyFontSize}
                 fontFamily={fontFamily}
                 textColor={textColor}
-                highlightColor={highlightColor}
+                wordHighlightColor={wordHighlightColor}
               />
             </div>
           </div>

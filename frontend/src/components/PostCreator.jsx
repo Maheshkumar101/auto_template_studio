@@ -29,7 +29,7 @@ export default function PostCreator({ template, onClose, onQueue }) {
   const [gradientOpacity, setGradientOpacity] = useState(template?.gradientOpacity ?? 85);
   const [gradientHeight, setGradientHeight] = useState(template?.gradientHeight ?? 40);
   const [textColor, setTextColor] = useState(template?.textColor || "#FFFFFF");
-  const [highlightColor, setHighlightColor] = useState(template?.highlightColor || "");
+  const [wordHighlightColor, setWordHighlightColor] = useState(template?.wordHighlightColor || "#F5A623");
 
   function addGradientColor() {
     if (gradientColors.length >= 5) return;
@@ -100,7 +100,7 @@ export default function PostCreator({ template, onClose, onQueue }) {
           headlineFontSize,
           bodyFontSize,
           textColor,
-          highlightColor,
+          wordHighlightColor,
         }
       );
       if (result) {
@@ -161,7 +161,7 @@ export default function PostCreator({ template, onClose, onQueue }) {
                 headlineFontSize={headlineFontSize}
                 bodyFontSize={bodyFontSize} fontFamily={fontFamily}
                 textColor={textColor}
-                highlightColor={highlightColor}
+                wordHighlightColor={wordHighlightColor}
                 previewRef={previewRef}
               />
             </div>
@@ -261,16 +261,11 @@ export default function PostCreator({ template, onClose, onQueue }) {
                 </div>
               </div>
               <div>
-                <label className="text-[10px] text-gray-500 uppercase block mb-1">Highlight</label>
+                <label className="text-[10px] text-gray-500 uppercase block mb-1">Word Highlight</label>
                 <div className="flex items-center gap-2 bg-gray-800/60 rounded-lg px-3 py-1.5 border border-gray-700/20">
-                  <input type="color" value={highlightColor || "#000000"} onChange={e => setHighlightColor(e.target.value)}
+                  <input type="color" value={wordHighlightColor} onChange={e => setWordHighlightColor(e.target.value)}
                     className="w-7 h-6 rounded border-none cursor-pointer flex-shrink-0" />
-                  <span className="text-xs text-gray-400 font-mono">{highlightColor || "none"}</span>
-                  {highlightColor && (
-                    <button onClick={() => setHighlightColor("")}
-                      className="w-5 h-5 flex items-center justify-center text-red-400/60 hover:text-red-400 text-xs font-bold"
-                    >×</button>
-                  )}
+                  <span className="text-xs text-gray-400 font-mono">{wordHighlightColor}</span>
                 </div>
               </div>
             </div>
