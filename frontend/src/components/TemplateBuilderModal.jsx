@@ -163,8 +163,12 @@ export default function TemplateBuilderModal({ onClose, onSave, editTemplate = n
 
               <div>
                 <label className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider block mb-1">
-                  Body <span className="text-gray-600">(wrap words with [orange]...[/orange] to highlight, **bold**)</span>
+                  Body
                 </label>
+                <p className="text-[9px] text-gray-600 mb-1.5 leading-relaxed">
+                  Colors: <code className="text-orange-400">[orange]</code> <code className="text-red-400">[red]</code> <code className="text-blue-400">[blue]</code> <code className="text-green-400">[green]</code> <code className="text-yellow-400">[yellow]</code> <code className="text-pink-400">[pink]</code> <code className="text-purple-400">[purple]</code> <code className="text-cyan-400">[cyan]</code> <code className="text-white">[white]</code> or <code className="text-gray-400">[#HEX]</code>
+                  &nbsp;·&nbsp; <code>**bold**</code> &nbsp;·&nbsp; <code>_italic_</code>
+                </p>
                 <textarea
                   value={body} onChange={e => setBody(e.target.value)} rows={2}
                   placeholder='e.g., days into the R&D internship at [orange]SMPS Tech Lab[/orange].'

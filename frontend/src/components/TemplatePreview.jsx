@@ -93,11 +93,31 @@ export default function TemplatePreview({
     : [gradientColor];
   const scale = exportMode ? 1 : size / CANVAS;
 
-  // Parse [orange]...[/orange] and **bold**
+  // Color name → hex mapping
+  const COLOR_MAP = {
+    orange: wordHighlightColor || "#F5A623",
+    red: "#FF4444",
+    blue: "#4488FF",
+    green: "#44CC88",
+    yellow: "#FFD700",
+    pink: "#FF69B4",
+    purple: "#A855F7",
+    cyan: "#00DCFF",
+    white: "#FFFFFF",
+  };
+
+  // Resolve a color tag to actual hex
+  function resolveColor(tag) {
+    if (tag.startsWith("#")) return tag; // custom hex
+    return COLOR_MAP[tag.toLowerCase()] || wordHighlightColor || "#F5A623";
+  }
+
+  // Parse markup: [color]...[/color], **bold**, _italic_
   function parseBody(text) {
     if (!text) return null;
     const parts = [];
-    const regex = /\*\*(.*?)\*\*|\[orange\](.*?)\[\/orange\]/g;
+    // Match: **bold** | _italic_ | [colorName]text[/colorName] | [#hex]text[/#hex]
+    const regex = /\*\*(.*?)\*\*|_(.*?)_|\[(#[0-9a-fA-F]{3,6}|[a-z]+)\](.*?)\[\/\3\]/gi;
     let lastIdx = 0;
     let match;
     let key = 0;
@@ -105,9 +125,14 @@ export default function TemplatePreview({
       if (match.index > lastIdx)
         parts.push(<span key={key++}>{text.slice(lastIdx, match.index)}</span>);
       if (match[1] !== undefined)
-        parts.push(<strong key={key++} style={{ fontWeight: 700, fontStyle: "italic" }}>{match[1]}</strong>);
+        // **bold**
+        parts.push(<strong key={key++} style={{ fontWeight: 700 }}>{match[1]}</strong>);
       else if (match[2] !== undefined)
-        parts.push(<span key={key++} style={{ color: wordHighlightColor || "#F5A623", fontWeight: 600, fontStyle: "italic" }}>{match[2]}</span>);
+        // _italic_
+        parts.push(<em key={key++} style={{ fontStyle: "italic" }}>{match[2]}</em>);
+      else if (match[4] !== undefined)
+        // [color]text[/color] — just change color, no forced italic
+        parts.push(<span key={key++} style={{ color: resolveColor(match[3]), fontWeight: 600 }}>{match[4]}</span>);
       lastIdx = match.index + match[0].length;
     }
     if (lastIdx < text.length) parts.push(<span key={key++}>{text.slice(lastIdx)}</span>);

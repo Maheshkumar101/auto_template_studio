@@ -223,7 +223,10 @@ export default function PostCreator({ template, onClose, onQueue }) {
               />
             </div>
             <div>
-              <label className="text-[10px] font-semibold text-cyan-400/60 uppercase tracking-wider block mb-1">Body ([orange]...[/orange], **bold**)</label>
+              <label className="text-[10px] font-semibold text-cyan-400/60 uppercase tracking-wider block mb-1">Body</label>
+              <p className="text-[9px] text-gray-600 mb-1 leading-relaxed">
+                [orange] [red] [blue] [green] [yellow] [pink] [purple] [cyan] [white] [#HEX] · **bold** · _italic_
+              </p>
               <textarea value={bodyText} onChange={e => setBodyText(e.target.value)} rows={3}
                 className="w-full bg-gray-800/60 border border-gray-600/40 rounded-lg px-3 py-2 text-sm text-gray-200 focus:border-cyan-500/50 outline-none transition-all resize-vertical"
               />
